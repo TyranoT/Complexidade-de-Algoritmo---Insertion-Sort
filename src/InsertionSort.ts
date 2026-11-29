@@ -32,12 +32,15 @@ export class InsertionSort {
     for (let i = 1; i < n; i++) {
       const chave = v[i];
       let j = i - 1;
+
       while (j >= 0 && v[j] > chave) {
         v[j + 1] = v[j];
         j--;
       }
+
       v[j + 1] = chave;
     }
+
     return v;
   }
 
@@ -47,23 +50,34 @@ export class InsertionSort {
    */
   static v2(v: Vetor): Vetor {
     const n = v.length;
-    if (n < 2) return v;
-    let iMin = 0;
-    for (let k = 1; k < n; k++) {
-      if (v[k] < v[iMin]) iMin = k;
+    if (n < 2) {
+      return v;
     }
+
+    let iMin = 0;
+
+    for (let k = 1; k < n; k++) {
+      if (v[k] < v[iMin]){
+        iMin = k;
+      }
+    }
+
     const tmp = v[0];
     v[0] = v[iMin];
     v[iMin] = tmp;
+
     for (let i = 2; i < n; i++) {
       const chave = v[i];
       let j = i - 1;
+
       while (v[j] > chave) {
         v[j + 1] = v[j];
         j--;
       }
+
       v[j + 1] = chave;
     }
+
     return v;
   }
 
@@ -75,15 +89,21 @@ export class InsertionSort {
    */
   static v3(v: Vetor): Vetor {
     const n = v.length;
+
     for (let i = 1; i < n; i++) {
       const chave = v[i];
       let lo = 0;
       let hi = i;
+
       while (lo < hi) {
         const meio = (lo + hi) >> 1;
-        if (v[meio] > chave) hi = meio;
-        else lo = meio + 1;
+        if (v[meio] > chave){
+          hi = meio;
+        } else {
+          lo = meio + 1;
+        }
       }
+
       v.copyWithin(lo + 1, lo, i);
       v[lo] = chave;
     }
