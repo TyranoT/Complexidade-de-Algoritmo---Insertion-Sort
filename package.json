@@ -1,0 +1,17 @@
+{
+  "name": "complexidade-insertion-sort",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/testes.ts && node src/contagem.ts && node src/benchmark.ts",
+    "test": "node src/testes.ts",
+    "bench": "node src/benchmark.ts",
+    "contagem": "node src/contagem.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
