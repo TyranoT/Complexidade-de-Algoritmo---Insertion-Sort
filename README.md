@@ -1,65 +1,86 @@
-# **Insertion Sort: análise de complexidade e refatoração**
+# Insertion Sort: análise de complexidade e refatoração
 
-Projeto prático da disciplina Complexidade de Algoritmos (Prof. Dr. Leonardo Angelo, UNIPÊ, 2026.2), Tema 3: Insertion Sort.
+Projeto prático da disciplina **Complexidade de Algoritmos** — UNIPÊ, 2026.2 (Tema 3: Insertion Sort), ministrada pelo Prof. Dr. Leonardo Angelo.
 
-O código de partida (V0) foi refatorado 6 vezes. Cada versão reduz a quantidade de primitivas f(n) e dá a mesma saída que a V0.
+O projeto parte de uma implementação original (V0) e apresenta seis refatorações. Cada versão mantém a saída da V0 e busca reduzir a quantidade de primitivas executadas.
 
-Estrutura
+## Estrutura do projeto
+
+```text
 src/
-├── V0.java ... V6.java      as 7 versões do Insertion Sort
-├── Ordenador.java           interface usada para percorrer as versões num laço
-├── TesteEquivalencia.java   prova que todas as versões dão a mesma saída da V0
-└── Experimento.java         mede o tempo e conta as primitivas de cada versão
+├── V0.java ... V6.java      Implementações do Insertion Sort
+├── Ordenador.java           Interface para percorrer as versões
+├── TesteEquivalencia.java   Testes de equivalência entre as versões
+└── Experimento.java         Medição de tempo e contagem de primitivas
+```
 
-Cada Vx.java tem dois métodos:
+Cada classe `Vx.java` disponibiliza dois métodos:
 
-insercao(int[] v, int n): o algoritmo, usado na medição de tempo.
-insercaoContando(int[] v, int n): a mesma lógica com o contador de primitivas (Vx.cont).
-As versões
-Versão	O que mudou
-V0	código original do PDF (troca com aux)
-V1	elemento inserido guardado em x; sai o aux
-V2	desloca os maiores em vez de trocar; x escrito uma vez, fora do while
-V3	índice j aponta para o vizinho da esquerda (menos aritmética por volta)
-V4	sentinela: o menor vai para v[0] e o teste j >= 0 sai do while
-V5	o for começa em i = 2
-V6	busca binária da posição + deslocamento sem comparações
-Requisitos
-Java (JDK) 17 ou mais recente
-Como compilar
+- `insercao(int[] v, int n)`: executa o algoritmo e é usado na medição de tempo.
+- `insercaoContando(int[] v, int n)`: executa a lógica com contagem de primitivas (`Vx.cont`).
 
-Na pasta raiz do repositório:
+## Evolução das versões
 
+| Versão | Refatoração |
+|:---:|---|
+| V0 | Implementação original do PDF, baseada em trocas com `aux`. |
+| V1 | Guarda o elemento a inserir em `x` e elimina o uso de `aux`. |
+| V2 | Desloca os elementos maiores e grava `x` uma única vez, após o laço. |
+| V3 | Faz `j` apontar para o vizinho à esquerda, reduzindo a aritmética por iteração. |
+| V4 | Usa uma sentinela: coloca o menor elemento em `v[0]` e remove o teste `j >= 0` do laço. |
+| V5 | Inicia o laço `for` em `i = 2`. |
+| V6 | Usa busca binária para localizar a posição e desloca os elementos sem comparações adicionais. |
+
+## Requisitos
+
+- Java Development Kit (JDK) 17 ou superior.
+
+## Compilação
+
+Execute na raiz do repositório:
+
+```bash
 javac -encoding UTF-8 -d out src/*.java
+```
 
-O -encoding UTF-8 evita problemas com os acentos.
+A opção `-encoding UTF-8` evita problemas de codificação dos caracteres acentuados.
 
-Como rodar
+## Execução
 
-Teste de equivalência: 1.000 vetores aleatórios mais 13 casos de borda, comparando cada versão com a V0.
+### Testes de equivalência
 
+Compara cada versão com a V0 em 1.000 vetores aleatórios e 13 casos de borda:
+
+```bash
 java -cp out TesteEquivalencia
+```
 
-Experimento: tempo (mediana de 5 repetições) e primitivas para 8 tamanhos de n (1.000 a 20.000).
+### Experimento de desempenho
 
+Mede o tempo (mediana de cinco repetições) e conta as primitivas para oito tamanhos de `n`, de 1.000 a 20.000:
+
+```bash
 java -cp out Experimento > resultados.csv
+```
 
-A saída é em CSV (versao,n,tempo_ms,primitivas) e pode ser aberta numa planilha para gerar os gráficos. As linhas que começam com # são informações (máquina, caso medido, ganho total).
+O arquivo gerado contém os campos `versao,n,tempo_ms,primitivas` e pode ser aberto em uma planilha para criar gráficos. Linhas iniciadas por `#` trazem informações sobre a máquina, o caso medido e o ganho total.
 
-Resultados
+## Resultados
 
-Correção: as 7 versões (e os métodos com contador) passaram nos 1.013 testes de equivalência.
+As sete versões e seus métodos de contagem passaram nos **1.013 testes de equivalência**.
 
-Primitivas e tempo (pior caso do PDF, vetor decrescente):
+A tabela apresenta as primitivas para `n = 1.000` e o tempo mediano, em milissegundos, para `n = 20.000`. O experimento usa o pior caso descrito no PDF: vetor em ordem decrescente.
 
-Versão	Primitivas (n = 1.000)	Tempo em ms (n = 20.000, mediana)
-V0	8.000.993	101,54
-V1	6.503.492	103,30
-V2	5.006.990	52,68
-V3	4.508.489	55,85
-V4	3.499.517	59,47
-V5	3.499.506	59,09
-V6	3.073.740	12,92
-Da V0 para a V6, as primitivas caíram 61,6% e o tempo ficou 7,86x menor.
-Todas as versões continuam Θ(n²): as refatorações reduziram a constante, não a classe.
-O tempo nem sempre acompanha as primitivas (por exemplo, V0 → V1 quase não mudou e V5 → V6 caiu 4,6x). O relatório discute essas diferenças entre teoria e medição.
+| Versão | Primitivas (`n = 1.000`) | Tempo (ms, `n = 20.000`) |
+|:---:|---:|---:|
+| V0 | 8.000.993 | 101,54 |
+| V1 | 6.503.492 | 103,30 |
+| V2 | 5.006.990 | 52,68 |
+| V3 | 4.508.489 | 55,85 |
+| V4 | 3.499.517 | 59,47 |
+| V5 | 3.499.506 | 59,09 |
+| V6 | 3.073.740 | 12,92 |
+
+Da V0 à V6, a contagem de primitivas diminuiu **61,6%**, e o tempo medido foi **7,86 vezes menor**.
+
+Todas as versões permanecem em **Θ(n²)**. As refatorações reduzem a constante de custo, mas não alteram a classe de complexidade. A redução de primitivas nem sempre acompanha a redução do tempo: de V0 para V1, por exemplo, o tempo medido foi semelhante; de V5 para V6, caiu cerca de 4,6 vezes. O relatório discute essas diferenças entre a análise teórica e as medições.
